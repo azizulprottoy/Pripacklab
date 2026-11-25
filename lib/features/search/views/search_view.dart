@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 
 import '../../../res/theme/app_colors.dart';
 import '../../../shared/widgets/cart_icon_button.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/product_grid.dart';
+import '../../../shared/widgets/product_grid_shimmer.dart';
+import '../../../shared/widgets/shimmer_box.dart';
 import '../controllers/search_controller.dart';
 
 class SearchView extends GetView<ProductSearchController> {
@@ -25,7 +26,7 @@ class SearchView extends GetView<ProductSearchController> {
         actions: const [CartIconButton()],
       ),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const AppShimmer(child: ProductGridShimmer());
 
         if (controller.query.value.trim().isEmpty) {
           return const Center(

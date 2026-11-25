@@ -23,7 +23,4 @@ class AppColors {
   static const Color background = Color(0xFFFFFFFF);
   static const Color surfaceMuted = Color(0xFFF8FAFC); // slate-50
   static const Color border = Color(0xFFE2E8F0); // slate-200
-
-  static const List<Color> heroGradient = [indigo, cyan, emerald];
-  static const List<Color> ctaGradient = [Color(0xFF2DD4BF), cyan, amberYellow];
 }

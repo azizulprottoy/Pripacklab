@@ -3,12 +3,12 @@ import 'package:get/get.dart';
 
 import '../../../app/routes/routes_path.dart';
 import '../../../res/theme/app_colors.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/main_bottom_nav.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/banner_carousel.dart';
 import '../widgets/category_grid.dart';
 import '../widgets/home_product_row.dart';
+import '../widgets/home_shimmer.dart';
 import '../widgets/popup_ad_dialog.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -27,7 +27,7 @@ class HomeView extends GetView<HomeController> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('PripackLab', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Image(image: AssetImage('assets/logo.png'), height: 28, fit: BoxFit.contain, alignment: Alignment.centerLeft),
         actions: [
           IconButton(
             onPressed: () => Get.toNamed(RoutesPath.search),
@@ -36,7 +36,7 @@ class HomeView extends GetView<HomeController> {
         ],
       ),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const HomeShimmer();
 
         return RefreshIndicator(
           onRefresh: controller.fetchHome,

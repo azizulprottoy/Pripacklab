@@ -1,16 +1,17 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../../shared/widgets/main_bottom_nav.dart';
 import '../../auth/auth_controller.dart';
 import '../../orders/models/order_model.dart';
 import '../controllers/profile_controller.dart';
+import '../widgets/profile_shimmer.dart';
 
 class ProfileView extends GetView<ProfileController> {
   const ProfileView({super.key});
@@ -20,7 +21,7 @@ class ProfileView extends GetView<ProfileController> {
     return Scaffold(
       appBar: AppBar(title: const Text('My Profile')),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const ProfileShimmer();
 
         return RefreshIndicator(
           onRefresh: controller.fetchOrders,
@@ -235,13 +236,24 @@ class ProfileView extends GetView<ProfileController> {
                     _chip('৳${item.selectedPrice.toStringAsFixed(0)}', color: AppColors.success),
                   ],
                 ),
-                if (item.unitDetails.any((u) => u.description.isNotEmpty)) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    'Note: ${item.unitDetails.map((u) => u.description).where((d) => d.isNotEmpty).join(', ')}',
-                    style: AppTextStyles.bodyMuted,
-                  ),
-                ],
+                for (var ui = 0; ui < item.unitDetails.length; ui++)
+                  if (item.unitDetails[ui].description.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.units > 1 ? 'Unit ${ui + 1} note:' : 'Note:',
+                            style: AppTextStyles.label,
+                          ),
+                          Html(
+                            data: item.unitDetails[ui].description,
+                            style: {'body': Style(margin: Margins.zero, fontSize: FontSize(12), color: AppColors.textMuted)},
+                          ),
+                        ],
+                      ),
+                    ),
                 if (canReview) ...[
                   const SizedBox(height: 8),
                   SizedBox(

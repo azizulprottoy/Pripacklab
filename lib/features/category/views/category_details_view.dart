@@ -6,7 +6,7 @@ import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/widgets/app_network_image.dart';
 import '../../../shared/widgets/cart_icon_button.dart';
-import '../../../shared/widgets/loading_indicator.dart';
+import '../../../shared/widgets/category_page_shimmer.dart';
 import '../../../shared/widgets/product_grid.dart';
 import '../controllers/category_products_controller.dart';
 
@@ -30,7 +30,7 @@ class CategoryDetailsView extends StatelessWidget {
         ],
       ),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const CategoryPageShimmer();
         if (controller.error.value.isNotEmpty) {
           return Center(child: Text(controller.error.value));
         }

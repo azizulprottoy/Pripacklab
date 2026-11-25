@@ -5,9 +5,10 @@ import 'package:get/get.dart';
 import '../../../core/utils/image_url.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
-import '../../../shared/widgets/loading_indicator.dart';
+import '../../../shared/widgets/rich_description_field.dart';
 import '../controllers/checkout_controller.dart';
 import '../models/delivery_option.dart';
+import '../widgets/delivery_options_shimmer.dart';
 
 class CheckoutView extends GetView<CheckoutController> {
   const CheckoutView({super.key});
@@ -60,7 +61,7 @@ class CheckoutView extends GetView<CheckoutController> {
           _card(
             title: 'Delivery Option',
             child: Obx(() {
-              if (controller.isLoading.value) return const LoadingIndicator();
+              if (controller.isLoading.value) return const DeliveryOptionsShimmer();
               if (controller.deliveryOptions.isEmpty) {
                 return const Text('No delivery options available.', style: AppTextStyles.bodyMuted);
               }
@@ -137,7 +138,9 @@ class CheckoutView extends GetView<CheckoutController> {
         children: [
           Text('Unit ${ui + 1}', style: AppTextStyles.label),
           const SizedBox(height: 8),
-          _field('Description *', entry.descriptionController, maxLines: 3),
+          const Text('Description *', style: AppTextStyles.label),
+          const SizedBox(height: 6),
+          RichDescriptionField(controller: entry.description),
           const SizedBox(height: 8),
           Row(
             children: [

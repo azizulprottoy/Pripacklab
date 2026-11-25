@@ -19,11 +19,8 @@ class SplashView extends GetView<SplashController> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              'PripackLab',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppColors.textDark),
-            ),
-            SizedBox(height: 20),
+            Image(image: AssetImage('assets/logo.png'), width: 220),
+            SizedBox(height: 24),
             CircularProgressIndicator(color: AppColors.primary),
           ],
         ),

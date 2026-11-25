@@ -1,23 +1,11 @@
-import 'dart:io' show Platform;
-
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AppConstants {
   AppConstants._();
 
   /// Backend has no API prefix — every route is a bare path off this host.
-  /// Android emulator can't reach the host machine's `localhost`, so it needs
-  /// the special `10.0.2.2` alias; iOS simulator/desktop use `localhost`
-  /// directly. Override here when pointing at a deployed backend.
-  static String get baseUrl {
-
-    return 'https://backapi.pripacklab.com';
-  }
-  // static String get baseUrl {
-  //   if (kIsWeb) return 'http://localhost:5001';
-  //   if (Platform.isAndroid) return 'http://10.0.2.2:5001';
-  //   return 'http://localhost:5001';
-  // }
+  /// Set in `.env` (BASE_URL); see `.env.example`.
+  static String get baseUrl => dotenv.env['BASE_URL'] ?? 'https://backapi.pripacklab.com';
 
   /// The chat WebSocket is attached to the SAME http server as the REST API
   /// (see reacttempletebackend/index.js — one httpServer instance for both),

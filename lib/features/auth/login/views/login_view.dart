@@ -27,6 +27,8 @@ class LoginView extends GetView<LoginController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const Center(child: Image(image: AssetImage('assets/logo.png'), width: 200)),
+                  const SizedBox(height: 28),
                   const Text('Login now!', style: AppTextStyles.heading),
                   const SizedBox(height: 28),
 
@@ -75,29 +77,18 @@ class LoginView extends GetView<LoginController> {
                   Obx(
                     () => SizedBox(
                       height: 50,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
-                          gradient: const LinearGradient(colors: AppColors.heroGradient),
-                        ),
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            shadowColor: Colors.transparent,
-                            elevation: 0,
-                          ),
-                          onPressed: controller.isLoading.value ? null : controller.submit,
-                          child: controller.isLoading.value
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: Colors.white,
-                                  ),
-                                )
-                              : const Text('Login'),
-                        ),
+                      child: ElevatedButton(
+                        onPressed: controller.isLoading.value ? null : controller.submit,
+                        child: controller.isLoading.value
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text('Login'),
                       ),
                     ),
                   ),

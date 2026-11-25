@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
 
 import '../../../app/routes/routes_path.dart';
+import '../../../shared/widgets/rich_description_field.dart';
 import '../../../shared/widgets/snack_message.dart';
 import '../../auth/auth_controller.dart';
 import '../../cart/controllers/cart_controller.dart';
@@ -15,7 +16,7 @@ import '../models/coupon_model.dart';
 import '../models/delivery_option.dart';
 
 class UnitEntry {
-  final TextEditingController descriptionController = TextEditingController();
+  final RichDescriptionController description = RichDescriptionController();
   final Rxn<PlatformFile> file = Rxn<PlatformFile>();
 }
 
@@ -166,7 +167,7 @@ class CheckoutController extends GetxController {
     }
     for (var pi = 0; pi < unitEntries.length; pi++) {
       for (var ui = 0; ui < unitEntries[pi].length; ui++) {
-        if (unitEntries[pi][ui].descriptionController.text.trim().isEmpty) {
+        if (unitEntries[pi][ui].description.isEmpty) {
           SnackMessage.showError(
             'Please fill the description for "${cartItems[pi].productName}" - Unit ${ui + 1}',
           );
@@ -185,7 +186,7 @@ class CheckoutController extends GetxController {
           'unitDetails': [
             for (var ui = 0; ui < unitEntries[pi].length; ui++)
               {
-                'description': unitEntries[pi][ui].descriptionController.text.trim(),
+                'description': unitEntries[pi][ui].description.toHtml(),
                 'fileName': unitEntries[pi][ui].file.value?.name,
               },
           ],
@@ -283,7 +284,7 @@ class CheckoutController extends GetxController {
     couponInputController.dispose();
     for (final list in unitEntries) {
       for (final e in list) {
-        e.descriptionController.dispose();
+        e.description.dispose();
       }
     }
     super.onClose();

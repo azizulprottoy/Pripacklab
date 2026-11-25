@@ -6,10 +6,10 @@ import 'package:get/get.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/widgets/cart_icon_button.dart';
-import '../../../shared/widgets/loading_indicator.dart';
 import '../../comments/views/comments_section.dart';
 import '../../reviews/views/reviews_section.dart';
 import '../controllers/product_details_controller.dart';
+import '../widgets/product_details_shimmer.dart';
 import '../widgets/steps_widget.dart';
 
 class ProductDetailsView extends StatelessWidget {
@@ -23,7 +23,7 @@ class ProductDetailsView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Product'), actions: const [CartIconButton()]),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const ProductDetailsShimmer();
         if (controller.error.value.isNotEmpty) {
           return Center(child: Text(controller.error.value));
         }
@@ -155,11 +155,7 @@ class ProductDetailsView extends StatelessWidget {
                       Expanded(
                         child: OutlinedButton(
                           onPressed: controller.addToCart,
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            side: const BorderSide(color: AppColors.primary),
-                          ),
-                          child: const Text('Add to Cart', style: TextStyle(color: AppColors.primary)),
+                          child: const Text('Add to Cart'),
                         ),
                       ),
                       const SizedBox(width: 12),

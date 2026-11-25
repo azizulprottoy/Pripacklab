@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 
 import '../../../../res/theme/app_colors.dart';
 import '../../../../res/theme/app_text_styles.dart';
-import '../../../../shared/widgets/loading_indicator.dart';
 import '../controllers/payment_gateway_controller.dart';
+import '../widgets/payment_gateway_shimmer.dart';
 
 class PaymentGatewayView extends GetView<PaymentGatewayController> {
   const PaymentGatewayView({super.key});
@@ -14,7 +14,7 @@ class PaymentGatewayView extends GetView<PaymentGatewayController> {
     return Scaffold(
       appBar: AppBar(title: const Text('Complete Your Order')),
       body: Obx(() {
-        if (controller.isLoading.value) return const LoadingIndicator();
+        if (controller.isLoading.value) return const PaymentGatewayShimmer();
 
         return ListView(
           padding: const EdgeInsets.all(14),
