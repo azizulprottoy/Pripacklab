@@ -56,4 +56,7 @@ class ApiEndpoints {
   // Chat
   static const String addSchat = '/addschat';
   static const String schat = '/schat'; // + /:supportId
+
+  // App update prompt (admin panel: Mobile Apps > App Version)
+  static const String appVersion = '/app-version/customer';
 }
