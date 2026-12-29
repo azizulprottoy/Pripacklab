@@ -51,12 +51,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAeKpJMeL6YCDJ6hJwb0vJ-N7hym2IYEPI',
-    appId: '1:900604999849:android:fb78e3173cc3247d5811b8',
+    appId: '1:900604999849:android:89140e213edbb4835811b8',
     messagingSenderId: '900604999849',
     projectId: 'pripacklab-ecosystem',
     storageBucket: 'pripacklab-ecosystem.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyADRLrZlT4xw1Iv-7VtBXZg5Qnbv1ZwSEA',
     appId: '1:900604999849:ios:79323adc17c30ff75811b8',
