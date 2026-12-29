@@ -17,6 +17,22 @@ class CategoryProductsController extends GetxController {
   final RxString error = ''.obs;
   final Rxn<CategoryModel> category = Rxn<CategoryModel>();
   final RxList<ProductModel> products = <ProductModel>[].obs;
+  final RxString selectedSubCategory = 'All'.obs;
+
+  List<String> get subCategories {
+    final seen = <String>{};
+    for (final p in products) {
+      final sub = (p.subCategory ?? '').trim();
+      if (sub.isNotEmpty) seen.add(sub);
+    }
+    return ['All', ...seen];
+  }
+
+  List<ProductModel> get filteredProducts {
+    final sel = selectedSubCategory.value;
+    if (sel == 'All') return products;
+    return products.where((p) => (p.subCategory ?? '').trim() == sel).toList();
+  }
 
   @override
   void onInit() {
@@ -33,6 +49,7 @@ class CategoryProductsController extends GetxController {
           : await _repository.getRelatedProducts(catname!);
       category.value = result.category;
       products.value = result.products;
+      selectedSubCategory.value = 'All';
     } catch (e) {
       error.value = 'Failed to load category.';
     } finally {

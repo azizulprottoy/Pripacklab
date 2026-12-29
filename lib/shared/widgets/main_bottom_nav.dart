@@ -66,20 +66,19 @@ class MainBottomNav extends StatelessWidget {
   }
 
   void _onTap(MainNavTab tab, AuthController auth) {
+    if (current == tab) return;
     switch (tab) {
       case MainNavTab.home:
-        if (current != tab) Get.offAllNamed(RoutesPath.shell);
+        Get.offAllNamed(RoutesPath.shell);
       case MainNavTab.cart:
-        if (current != tab) Get.toNamed(RoutesPath.cart);
+        Get.offNamed(RoutesPath.cart);
       case MainNavTab.about:
-        Get.toNamed(RoutesPath.about);
+        Get.offNamed(RoutesPath.about);
       case MainNavTab.profile:
-        if (current != tab) {
-          if (!auth.isLoggedIn) {
-            Get.toNamed(RoutesPath.login);
-          } else {
-            Get.toNamed(RoutesPath.profile);
-          }
+        if (!auth.isLoggedIn) {
+          Get.toNamed(RoutesPath.login);
+        } else {
+          Get.offNamed(RoutesPath.profile);
         }
     }
   }

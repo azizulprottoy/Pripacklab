@@ -8,13 +8,15 @@ import '../../../shared/models/product_model.dart';
 class HomeCategorySection {
   final String id;
   final String catname;
+  final String catnameBn;
   final List<ProductModel> products;
 
-  HomeCategorySection({required this.id, required this.catname, required this.products});
+  HomeCategorySection({required this.id, required this.catname, this.catnameBn = '', required this.products});
 
   factory HomeCategorySection.fromJson(Map<String, dynamic> json) => HomeCategorySection(
         id: json['_id']?.toString() ?? '',
         catname: json['catname'] ?? '',
+        catnameBn: json['catnameBn']?.toString() ?? '',
         products: (json['products'] as List? ?? [])
             .map((e) => ProductModel.fromJson(e as Map<String, dynamic>))
             .toList(),

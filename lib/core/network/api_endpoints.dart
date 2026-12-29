@@ -6,6 +6,9 @@ class ApiEndpoints {
   // Auth
   static const String customerLogin = '/customerlogin';
   static const String addCustomer = '/addcustomer';
+  static const String forgotPassword = '/forgotpassword';
+  static const String verifyResetCode = '/verifyresetcode';
+  static const String resetPassword = '/resetpassword';
 
   // Geo
   static const String divisions = '/divisions';
@@ -43,6 +46,7 @@ class ApiEndpoints {
   // Content
   static const String socialMedia = '/socialmedia';
   static const String faq = '/faq';
+  static const String aboutUs = '/aboutus';
 
   // Reviews / comments
   static const String addReview = '/addreview';

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/network/api_endpoints.dart';
+import '../../../core/network/dio_client.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
+import '../../../shared/widgets/main_bottom_nav.dart';
 
 const _stats = [
   ('Products Delivered', '50,000+'),
@@ -14,20 +19,58 @@ const _stats = [
 const _values = [
   (Icons.inventory_2_outlined, 'Premium Quality', 'Every product is crafted with precision using industry-grade materials, ensuring your brand stands out.'),
   (Icons.access_time_filled, 'Fast Turnaround', 'From order to delivery — we move fast without compromising quality, so your deadlines are always met.'),
-  (Icons.shield_outlined, 'Trusted & Reliable', 'Thousands of businesses across Bangladesh trust PripackLab for consistent, dependable printing solutions.'),
+  (Icons.shield_outlined, 'Trusted & Reliable', 'Thousands of businesses across Bangladesh trust PriPackLab for consistent, dependable printing solutions.'),
   (Icons.emoji_events_outlined, 'Certified Excellence', 'Our processes meet international quality benchmarks, giving you professional results every time.'),
 ];
 
-/// Ports reacttemplate's AboutUs.jsx — static content, no scroll-reveal
-/// animations or the Bangladesh map illustration since neither add
-/// functional value on mobile.
-class AboutView extends StatelessWidget {
+class AboutView extends StatefulWidget {
   const AboutView({super.key});
+
+  @override
+  State<AboutView> createState() => _AboutViewState();
+}
+
+class _AboutViewState extends State<AboutView> {
+  String _dynamicHtml = '';
+  String _dynamicTitle = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAboutUs();
+  }
+
+  Future<void> _loadAboutUs() async {
+    try {
+      final dio = Get.find<DioClient>();
+      final res = await dio.get(ApiEndpoints.aboutUs);
+      final data = res.data;
+      Map<String, dynamic>? item;
+      if (data is List && data.isNotEmpty && data.first is Map<String, dynamic>) {
+        item = data.first as Map<String, dynamic>;
+      } else if (data is Map<String, dynamic>) {
+        item = data['data'] is Map<String, dynamic> ? data['data'] as Map<String, dynamic> : data;
+      }
+      final html = (item?['description'] ?? item?['content'] ?? item?['about'] ?? '').toString().trim();
+      final title = (item?['title'] ?? item?['heading'] ?? '').toString().trim();
+      if (mounted && (html.isNotEmpty || title.isNotEmpty)) {
+        setState(() {
+          _dynamicHtml = html;
+          _dynamicTitle = title;
+        });
+      }
+    } catch (_) {
+      // Keep default copy if /aboutus is empty or unavailable.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('About Us')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: const Text('About Us'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -39,22 +82,29 @@ class AboutView extends StatelessWidget {
               children: [
                 CircleAvatar(radius: 4, backgroundColor: AppColors.primary),
                 SizedBox(width: 8),
-                Text('About PripackLab', style: TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700, fontSize: 13)),
+                Text('About PriPackLab', style: TextStyle(color: AppColors.primaryDark, fontWeight: FontWeight.w700, fontSize: 13)),
               ],
             ),
           ),
           const SizedBox(height: 16),
-          const Text("Bangladesh's Most Trusted Printing Partner", style: AppTextStyles.heading),
+          Text(
+            _dynamicTitle.isNotEmpty ? _dynamicTitle : "Bangladesh's Most Trusted Printing Partner",
+            style: AppTextStyles.heading,
+          ),
           const SizedBox(height: 14),
-          const Text(
-            'PripackLab is a Dhaka-based premium printing and packaging company dedicated to helping businesses build powerful brand identities. From custom business cards and ID cards to full-scale packaging solutions, we deliver quality that speaks for itself.',
-            style: AppTextStyles.body,
-          ),
-          const SizedBox(height: 10),
-          const Text(
-            'Founded in Mirpur-10, Dhaka, we have grown to serve over 3,000 businesses across all 64 districts of Bangladesh. Our state-of-the-art production facility combines cutting-edge technology with skilled craftsmanship to produce materials that meet international standards.',
-            style: AppTextStyles.bodyMuted,
-          ),
+          if (_dynamicHtml.isNotEmpty)
+            Html(data: _dynamicHtml)
+          else ...[
+            const Text(
+              'PriPackLab is a Dhaka-based premium printing and packaging company dedicated to helping businesses build powerful brand identities. From custom business cards and ID cards to full-scale packaging solutions, we deliver quality that speaks for itself.',
+              style: AppTextStyles.body,
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Founded in Mirpur-10, Dhaka, we have grown to serve over 3,000 businesses across all 64 districts of Bangladesh. Our state-of-the-art production facility combines cutting-edge technology with skilled craftsmanship to produce materials that meet international standards.',
+              style: AppTextStyles.bodyMuted,
+            ),
+          ],
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(14),
@@ -149,7 +199,7 @@ class AboutView extends StatelessWidget {
           const Text('Ready to Elevate Your Brand?', style: AppTextStyles.heading, textAlign: TextAlign.center),
           const SizedBox(height: 8),
           const Text(
-            'Join thousands of businesses that rely on PripackLab for premium printing, fast delivery, and unmatched quality across Bangladesh.',
+            'Join thousands of businesses that rely on PriPackLab for premium printing, fast delivery, and unmatched quality across Bangladesh.',
             style: AppTextStyles.bodyMuted,
             textAlign: TextAlign.center,
           ),
@@ -162,6 +212,7 @@ class AboutView extends StatelessWidget {
           const SizedBox(height: 24),
         ],
       ),
+      bottomNavigationBar: const MainBottomNav(current: MainNavTab.about),
     );
   }
 }

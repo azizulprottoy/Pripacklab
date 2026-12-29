@@ -60,6 +60,7 @@ class VariantModel {
 class ProductModel {
   final String id;
   final String productName;
+  final String productNameBn;
   final String productDescription;
   final String category;
   final String? subCategory;
@@ -77,6 +78,7 @@ class ProductModel {
   ProductModel({
     required this.id,
     required this.productName,
+    this.productNameBn = '',
     this.productDescription = '',
     required this.category,
     this.subCategory,
@@ -95,26 +97,50 @@ class ProductModel {
   List<String> get imageUrls => mainPics.map(resolveImageUrl).toList();
   String get firstImageUrl => mainPics.isNotEmpty ? resolveImageUrl(mainPics.first) : '';
 
+  static PriceRange? _parsePriceRange(Map<String, dynamic> json, List<VariantModel> variants) {
+    if (json['priceRange'] is Map<String, dynamic>) {
+      return PriceRange.fromJson(json['priceRange'] as Map<String, dynamic>);
+    }
+    final minP = double.tryParse(json['minPrice']?.toString() ?? '');
+    final maxP = double.tryParse(json['maxPrice']?.toString() ?? '');
+    if (minP != null && minP > 0) {
+      return PriceRange(min: minP, max: (maxP != null && maxP >= minP) ? maxP : minP);
+    }
+    final activePrices = variants
+        .where((v) => v.isActive && v.priceValue > 0)
+        .map((v) => v.priceValue)
+        .toList();
+    if (activePrices.isNotEmpty) {
+      activePrices.sort();
+      return PriceRange(min: activePrices.first, max: activePrices.last);
+    }
+    return null;
+  }
+
   factory ProductModel.fromJson(Map<String, dynamic> json) {
+    final parsedVariants = (json['variants'] as List? ?? [])
+        .map((e) => VariantModel.fromJson(e as Map<String, dynamic>))
+        .toList();
+    final rawPics = (json['mainPics'] as List? ?? []).map((e) => e.toString()).toList();
+    if (rawPics.isEmpty && json['image'] != null && json['image'].toString().isNotEmpty) {
+      rawPics.add(json['image'].toString());
+    }
     return ProductModel(
       id: json['_id']?.toString() ?? '',
       productName: json['productName'] ?? '',
+      productNameBn: json['productNameBn']?.toString() ?? '',
       productDescription: json['productDescription'] ?? '',
       category: json['category']?.toString() ?? '',
       subCategory: json['subCategory']?.toString(),
-      mainPics: (json['mainPics'] as List? ?? []).map((e) => e.toString()).toList(),
+      mainPics: rawPics,
       avgRating: (json['avgRating'] as num?)?.toDouble() ?? 0,
       totalRatings: (json['totalRatings'] as num?)?.toInt() ?? 0,
-      priceRange: json['priceRange'] != null
-          ? PriceRange.fromJson(json['priceRange'] as Map<String, dynamic>)
-          : null,
+      priceRange: _parsePriceRange(json, parsedVariants),
       tags: (json['tags'] as List? ?? []).map((e) => e.toString()).toList(),
       criteria: (json['criteria'] as List? ?? [])
           .map((e) => CriteriaModel.fromJson(e as Map<String, dynamic>))
           .toList(),
-      variants: (json['variants'] as List? ?? [])
-          .map((e) => VariantModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      variants: parsedVariants,
       deliveryTime: json['deliveryTime'],
       sellerId: json['sellerId']?.toString(),
       sellerName: json['sellerName'],

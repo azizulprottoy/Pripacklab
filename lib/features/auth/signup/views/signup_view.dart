@@ -75,18 +75,46 @@ class SignupView extends GetView<SignupController> {
               const SizedBox(height: 14),
 
               _label('Password'),
-              TextField(
-                onChanged: (v) => controller.password.value = v,
-                obscureText: true,
-                decoration: const InputDecoration(hintText: 'Enter a password'),
+              Obx(
+                () => TextField(
+                  onChanged: (v) => controller.password.value = v,
+                  obscureText: controller.obscurePassword.value,
+                  decoration: InputDecoration(
+                    hintText: 'Enter a password',
+                    suffixIcon: IconButton(
+                      tooltip: controller.obscurePassword.value ? 'Show password' : 'Hide password',
+                      onPressed: controller.toggleObscurePassword,
+                      icon: Icon(
+                        controller.obscurePassword.value
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: AppColors.textFaint,
+                      ),
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 14),
 
               _label('Retype Password'),
-              TextField(
-                onChanged: (v) => controller.rePassword.value = v,
-                obscureText: true,
-                decoration: const InputDecoration(hintText: 'Re-enter password'),
+              Obx(
+                () => TextField(
+                  onChanged: (v) => controller.rePassword.value = v,
+                  obscureText: controller.obscureRePassword.value,
+                  decoration: InputDecoration(
+                    hintText: 'Re-enter password',
+                    suffixIcon: IconButton(
+                      tooltip: controller.obscureRePassword.value ? 'Show password' : 'Hide password',
+                      onPressed: controller.toggleObscureRePassword,
+                      icon: Icon(
+                        controller.obscureRePassword.value
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: AppColors.textFaint,
+                      ),
+                    ),
+                  ),
+                ),
               ),
               Obx(
                 () => controller.rePassword.value.isEmpty

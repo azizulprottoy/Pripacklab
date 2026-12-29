@@ -9,8 +9,10 @@ import '../../../shared/repositories/home_repository.dart';
 import '../models/home_data.dart';
 
 class HomeController extends GetxController {
+  static bool _vcountSent = false;
   final HomeRepository _homeRepository = Get.find<HomeRepository>();
   final DioClient _dio = Get.find<DioClient>();
+  Future<void>? _inFlightFetch;
 
   final RxBool isLoading = true.obs;
   final RxList<CategoryModel> cats = <CategoryModel>[].obs;
@@ -32,11 +34,19 @@ class HomeController extends GetxController {
   }
 
   void _bumpVisitorCount() {
+    if (_vcountSent) return;
+    _vcountSent = true;
     // POST /vcount never sends a response body on success — fire-and-forget.
     _dio.post(ApiEndpoints.vcount, data: {'increment': 1}).timeout(const Duration(seconds: 3)).ignore();
   }
 
-  Future<void> fetchHome() async {
+  Future<void> fetchHome() {
+    if (_inFlightFetch != null) return _inFlightFetch!;
+    _inFlightFetch = _doFetchHome().whenComplete(() => _inFlightFetch = null);
+    return _inFlightFetch!;
+  }
+
+  Future<void> _doFetchHome() async {
     isLoading.value = true;
     try {
       final HomeData data = await _homeRepository.getHome();

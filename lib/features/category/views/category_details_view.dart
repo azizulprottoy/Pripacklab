@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/routes_path.dart';
+import '../../../core/language/language_controller.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/widgets/app_network_image.dart';
@@ -50,10 +51,42 @@ class CategoryDetailsView extends StatelessWidget {
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(category?.catname ?? '', style: AppTextStyles.heading),
+                padding: const EdgeInsets.fromLTRB(14, 14, 14, 8),
+                child: Text(
+                  category != null ? LanguageController.to.pick(category.catname, category.catnameBn) : '',
+                  style: AppTextStyles.heading,
+                ),
               ),
-              ProductGrid(products: controller.products),
+              if (controller.subCategories.length > 1)
+                SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    itemCount: controller.subCategories.length,
+                    separatorBuilder: (_, _) => const SizedBox(width: 8),
+                    itemBuilder: (_, index) {
+                      final sub = controller.subCategories[index];
+                      final count = sub == 'All'
+                          ? controller.products.length
+                          : controller.products.where((p) => (p.subCategory ?? '').trim() == sub).length;
+                      final selected = controller.selectedSubCategory.value == sub;
+                      return ChoiceChip(
+                        label: Text('$sub ($count)'),
+                        selected: selected,
+                        selectedColor: AppColors.primary,
+                        labelStyle: TextStyle(
+                          color: selected ? Colors.white : AppColors.textDark,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                        ),
+                        onSelected: (_) => controller.selectedSubCategory.value = sub,
+                      );
+                    },
+                  ),
+                ),
+              const SizedBox(height: 6),
+              ProductGrid(products: controller.filteredProducts),
             ],
           ),
         );

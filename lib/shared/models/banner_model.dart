@@ -6,6 +6,7 @@ class BannerModel {
   final num bannerorder;
   final String webbanner;
   final String phonebanner;
+  final String link;
 
   BannerModel({
     required this.id,
@@ -13,6 +14,7 @@ class BannerModel {
     this.bannerorder = 0,
     this.webbanner = '',
     this.phonebanner = '',
+    this.link = '',
   });
 
   String get webUrl => resolveImageUrl(webbanner);
@@ -26,5 +28,6 @@ class BannerModel {
             : num.tryParse(json['bannerorder']?.toString() ?? '') ?? 0,
         webbanner: json['webbanner'] ?? '',
         phonebanner: json['phonebanner'] ?? '',
+        link: json['link']?.toString() ?? '',
       );
 }

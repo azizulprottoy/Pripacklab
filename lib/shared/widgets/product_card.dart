@@ -4,6 +4,7 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
 
 import '../../app/routes/routes_path.dart';
+import '../../core/language/language_controller.dart';
 import '../../res/theme/app_colors.dart';
 import '../../res/theme/app_text_styles.dart';
 import '../models/product_model.dart';
@@ -49,12 +50,12 @@ class ProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    product.productName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
-                  ),
+                  Obx(() => Text(
+                        LanguageController.to.pick(product.productName, product.productNameBn),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700),
+                      )),
                   const SizedBox(height: 4),
                   Row(
                     children: [

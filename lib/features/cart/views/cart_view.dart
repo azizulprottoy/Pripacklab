@@ -17,7 +17,10 @@ class CartView extends StatelessWidget {
     final cart = Get.find<CartController>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Cart')),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: const Text('Your Cart'),
+      ),
       body: Obx(() {
         if (cart.items.isEmpty) {
           return const Center(

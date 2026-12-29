@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/routes_path.dart';
+import '../../../core/language/language_controller.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/models/category_model.dart';
@@ -82,13 +83,13 @@ class _CategoryGridState extends State<CategoryGrid> {
                   ),
                   const SizedBox(height: 6),
                   Expanded(
-                    child: Text(
-                      cat.catname,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
-                    ),
+                    child: Obx(() => Text(
+                          LanguageController.to.pick(cat.catname, cat.catnameBn),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.bodyMuted.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
+                        )),
                   ),
                 ],
               ),

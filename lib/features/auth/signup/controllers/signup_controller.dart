@@ -17,8 +17,13 @@ class SignupController extends GetxController {
   final RxString address = ''.obs;
   final RxString password = ''.obs;
   final RxString rePassword = ''.obs;
+  final RxBool obscurePassword = true.obs;
+  final RxBool obscureRePassword = true.obs;
   final RxBool isLoading = false.obs;
   final RxString message = ''.obs;
+
+  void toggleObscurePassword() => obscurePassword.value = !obscurePassword.value;
+  void toggleObscureRePassword() => obscureRePassword.value = !obscureRePassword.value;
 
   bool get emailValid => email.value.isEmpty || isValidEmail(email.value);
   bool get phoneValid => phone.value.isEmpty || isValidPhone(phone.value);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../app/routes/routes_path.dart';
+import '../../../core/language/language_controller.dart';
 import '../../../res/theme/app_colors.dart';
 import '../../../res/theme/app_text_styles.dart';
 import '../../../shared/widgets/product_card.dart';
@@ -26,7 +27,10 @@ class HomeProductRow extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(section.catname, style: AppTextStyles.subheading),
+                Obx(() => Text(
+                      LanguageController.to.pick(section.catname, section.catnameBn),
+                      style: AppTextStyles.subheading,
+                    )),
                 GestureDetector(
                   onTap: () => Get.toNamed('${RoutesPath.categoryDetails}/${section.id}'),
                   child: const Text(
@@ -39,7 +43,7 @@ class HomeProductRow extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           SizedBox(
-            height: 230,
+            height: 252,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 8),

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../app/routes/routes_path.dart';
 import '../../../../res/theme/app_colors.dart';
 import '../../../../res/theme/app_text_styles.dart';
+import '../../forgot_password/forgot_password_sheet.dart';
 import '../controllers/login_controller.dart';
 
 class LoginView extends GetView<LoginController> {
@@ -57,6 +58,17 @@ class LoginView extends GetView<LoginController> {
                             color: AppColors.textFaint,
                           ),
                         ),
+                      ),
+                    ),
+                  ),
+
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () => showForgotPasswordSheet(context),
+                      child: const Text(
+                        'Forgot password?',
+                        style: TextStyle(color: AppColors.primary, fontSize: 13, fontWeight: FontWeight.w600),
                       ),
                     ),
                   ),
