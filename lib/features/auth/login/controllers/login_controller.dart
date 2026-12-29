@@ -11,6 +11,7 @@ class LoginController extends GetxController {
   final RxBool obscurePassword = true.obs;
   final RxString error = ''.obs;
   final RxBool isLoading = false.obs;
+  final RxBool isGoogleLoading = false.obs;
 
   void toggleObscure() => obscurePassword.value = !obscurePassword.value;
 
@@ -28,6 +29,21 @@ class LoginController extends GetxController {
     );
     isLoading.value = false;
 
+    if (failureMessage != null) {
+      error.value = failureMessage;
+      return;
+    }
+
+    Get.offAllNamed(RoutesPath.shell);
+  }
+
+  Future<void> submitGoogle() async {
+    error.value = '';
+    isGoogleLoading.value = true;
+    final failureMessage = await _authController.loginWithGoogle();
+    isGoogleLoading.value = false;
+
+    if (failureMessage == '__cancelled__') return;
     if (failureMessage != null) {
       error.value = failureMessage;
       return;

@@ -3,10 +3,12 @@ import 'package:get/get.dart';
 import '../../../../app/routes/routes_path.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../shared/widgets/snack_message.dart';
+import '../../auth_controller.dart';
 import '../../auth_repository.dart';
 
 class SignupController extends GetxController {
   final AuthRepository _authRepository = Get.find<AuthRepository>();
+  final AuthController _authController = Get.find<AuthController>();
 
   static const accountTypes = ['Individual', 'Startup', 'Corporate Office'];
 
@@ -20,6 +22,7 @@ class SignupController extends GetxController {
   final RxBool obscurePassword = true.obs;
   final RxBool obscureRePassword = true.obs;
   final RxBool isLoading = false.obs;
+  final RxBool isGoogleLoading = false.obs;
   final RxString message = ''.obs;
 
   void toggleObscurePassword() => obscurePassword.value = !obscurePassword.value;
@@ -69,5 +72,22 @@ class SignupController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> submitGoogle() async {
+    message.value = '';
+    isGoogleLoading.value = true;
+    final failureMessage = await _authController.loginWithGoogle(
+      accountType: accountType.value.isNotEmpty ? accountType.value : 'Individual',
+    );
+    isGoogleLoading.value = false;
+
+    if (failureMessage == '__cancelled__') return;
+    if (failureMessage != null) {
+      message.value = failureMessage;
+      return;
+    }
+
+    Get.offAllNamed(RoutesPath.shell);
   }
 }

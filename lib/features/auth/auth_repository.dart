@@ -19,6 +19,22 @@ class AuthRepository extends GetxService {
     return res.data as Map<String, dynamic>;
   }
 
+  /// POST /auth/google
+  /// Exchanges a verified Firebase Google ID token for a PriPackLab session.
+  Future<Map<String, dynamic>> loginWithGoogle({
+    required String idToken,
+    String? accountType,
+  }) async {
+    final res = await _dio.post(
+      ApiEndpoints.googleAuth,
+      data: {
+        'idToken': idToken,
+        if (accountType != null && accountType.isNotEmpty) 'accountType': accountType,
+      },
+    );
+    return res.data as Map<String, dynamic>;
+  }
+
   /// POST /addcustomer — raw passthrough insert, no response wrapper.
   Future<void> signupCustomer(Map<String, dynamic> payload) async {
     await _dio.post(ApiEndpoints.addCustomer, data: payload);

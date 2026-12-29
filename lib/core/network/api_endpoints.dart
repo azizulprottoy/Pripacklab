@@ -5,6 +5,7 @@ class ApiEndpoints {
 
   // Auth
   static const String customerLogin = '/customerlogin';
+  static const String googleAuth = '/auth/google';
   static const String addCustomer = '/addcustomer';
   static const String forgotPassword = '/forgotpassword';
   static const String verifyResetCode = '/verifyresetcode';
