@@ -30,6 +30,7 @@ class HomeView extends GetView<HomeController> {
         title: const Image(image: AssetImage('assets/logo.png'), height: 28, fit: BoxFit.contain, alignment: Alignment.centerLeft),
         actions: [
           IconButton(
+            tooltip: 'Search products',
             onPressed: () => Get.toNamed(RoutesPath.search),
             icon: const Icon(Icons.search, color: AppColors.textMuted),
           ),

@@ -55,7 +55,7 @@ class _CategoryGridState extends State<CategoryGrid> {
             crossAxisCount: 4,
             mainAxisSpacing: 10,
             crossAxisSpacing: 8,
-            childAspectRatio: 0.72,
+            childAspectRatio: 0.68,
           ),
           itemBuilder: (context, index) {
             final cat = shown[index];
@@ -63,13 +63,16 @@ class _CategoryGridState extends State<CategoryGrid> {
               onTap: () => Get.toNamed('${RoutesPath.categoryDetails}/${cat.id}'),
               child: Column(
                 children: [
-                  Expanded(
+                  AspectRatio(
+                    aspectRatio: 1,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(14),
                       child: cat.iconUrl.isEmpty
                           ? Container(color: AppColors.surfaceMuted, child: const Icon(Icons.category_outlined, color: AppColors.textFaint))
                           : AppNetworkImage(
                               url: cat.iconUrl,
+                              width: double.infinity,
+                              height: double.infinity,
                               errorBuilder: (_) => Container(
                                 color: AppColors.surfaceMuted,
                                 child: const Icon(Icons.category_outlined, color: AppColors.textFaint),
@@ -78,12 +81,14 @@ class _CategoryGridState extends State<CategoryGrid> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    cat.catname,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.bodyMuted.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
+                  Expanded(
+                    child: Text(
+                      cat.catname,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.bodyMuted.copyWith(fontSize: 11, fontWeight: FontWeight.w600),
+                    ),
                   ),
                 ],
               ),

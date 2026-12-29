@@ -19,6 +19,7 @@ class SupportChatOverlay extends StatelessWidget {
         if (!controller.isOpen.value) {
           return FloatingActionButton(
             heroTag: 'support_chat_fab',
+            tooltip: 'Support chat',
             onPressed: controller.toggleOpen,
             backgroundColor: AppColors.indigo,
             child: const Icon(Icons.chat_bubble_outline),
@@ -44,6 +45,7 @@ class SupportChatOverlay extends StatelessWidget {
                         child: Text('Support Chat', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                       ),
                       IconButton(
+                        tooltip: 'Close chat',
                         icon: const Icon(Icons.close, color: Colors.white, size: 18),
                         onPressed: controller.toggleOpen,
                       ),

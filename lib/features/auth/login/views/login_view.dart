@@ -27,8 +27,8 @@ class LoginView extends GetView<LoginController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Center(child: Image(image: AssetImage('assets/logo.png'), width: 200)),
-                  const SizedBox(height: 28),
+                  const Center(child: Image(image: AssetImage('assets/logo.png'), width: 300)),
+                  const SizedBox(height: 60),
                   const Text('Login now!', style: AppTextStyles.heading),
                   const SizedBox(height: 28),
 
