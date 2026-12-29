@@ -12,55 +12,63 @@ class SupportChatOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<SupportChatController>();
 
-    return Positioned(
-      right: 16,
-      bottom: 90,
-      child: Obx(() {
-        if (!controller.isOpen.value) {
-          return FloatingActionButton(
-            heroTag: 'support_chat_fab',
-            tooltip: 'Support chat',
-            onPressed: controller.toggleOpen,
-            backgroundColor: AppColors.indigo,
-            child: const Icon(Icons.chat_bubble_outline),
-          );
-        }
+    return Obx(() {
+      if (!controller.isOpen.value) {
+        return const SizedBox.shrink();
+      }
 
-        return Material(
-          elevation: 12,
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: 320,
-            height: 420,
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  color: AppColors.indigo,
-                  child: Row(
-                    children: [
-                      const Expanded(
-                        child: Text('Support Chat', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                      ),
-                      IconButton(
-                        tooltip: 'Close chat',
-                        icon: const Icon(Icons.close, color: Colors.white, size: 18),
-                        onPressed: controller.toggleOpen,
-                      ),
-                    ],
+      return Positioned.fill(
+        child: Stack(
+          children: [
+            GestureDetector(
+              onTap: controller.toggleOpen,
+              child: Container(color: Colors.black.withValues(alpha: 0.35)),
+            ),
+            Positioned(
+              right: 16,
+              bottom: 24,
+              left: 16,
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: Material(
+                  elevation: 12,
+                  borderRadius: BorderRadius.circular(16),
+                  child: Container(
+                    width: 340,
+                    height: 440,
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          color: AppColors.indigo,
+                          child: Row(
+                            children: [
+                              const Expanded(
+                                child: Text('Support Chat', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                              ),
+                              IconButton(
+                                tooltip: 'Close chat',
+                                icon: const Icon(Icons.close, color: Colors.white, size: 18),
+                                onPressed: controller.toggleOpen,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: Obx(() => controller.isFormSubmitted.value ? _chatBody(controller) : _formBody(controller)),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                Expanded(
-                  child: Obx(() => controller.isFormSubmitted.value ? _chatBody(controller) : _formBody(controller)),
-                ),
-              ],
+              ),
             ),
-          ),
-        );
-      }),
-    );
+          ],
+        ),
+      );
+    });
   }
 
   Widget _formBody(SupportChatController controller) {
