@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
 
 import '../../../app/routes/routes_path.dart';
+import '../../../core/storage/session_storage.dart';
 import '../../../shared/widgets/rich_description_field.dart';
 import '../../../shared/widgets/snack_message.dart';
 import '../../auth/auth_controller.dart';
@@ -206,6 +207,8 @@ class CheckoutController extends GetxController {
       'coupon': appliedCoupon.value?.couponCode ?? '',
       'discount': discountAmount.toString(),
       'loggedIn': isLoggedIn.toString(),
+      if (isLoggedIn && (Get.find<AuthController>().user.value?.userId.isNotEmpty ?? false))
+        'customerId': Get.find<AuthController>().user.value!.userId,
       if (!isLoggedIn) 'password': passwordController.text,
       if (payNow) 'paymentMethod': 'Online Payment',
       'cartItems': jsonEncode(cartItemsJson),
@@ -241,6 +244,18 @@ class CheckoutController extends GetxController {
       if (!result.success) {
         SnackMessage.showError('Failed to place order!');
         return;
+      }
+
+      if (result.token != null && result.token!.isNotEmpty) {
+        final userJson = <String, dynamic>{
+          'userId': result.customerId ?? '',
+          'name': buyerNameController.text.trim(),
+          'email': buyerEmailController.text.trim(),
+          'phone': buyerPhoneController.text.trim(),
+          'address': buyerAddressController.text.trim(),
+        };
+        await Get.find<SessionStorage>().saveSession(token: result.token!, user: userJson);
+        Get.find<AuthController>().restoreSession();
       }
 
       await _cart.clear();
